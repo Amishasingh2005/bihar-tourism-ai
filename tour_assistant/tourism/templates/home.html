@@ -1,0 +1,105 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bihar Tourism Assistant</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav>
+
+        <h2>Bihar Tourism AI</h2>
+
+        <ul>
+            <li>Home</li>
+            <li>About</li>
+            <li>Contact</li>
+        </ul>
+
+    </nav>
+
+
+    <!-- Main Container -->
+
+    <div class="container">
+
+        <h1>🎤 Voice Driven Bihar Tourism Assistant</h1>
+
+        <p>
+            Explore Bihar’s famous heritage places using AI-powered voice assistance.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <button type="submit" class="mic-btn">
+                🎤 Speak
+            </button>
+
+        </form>
+
+
+        <!-- Result Section -->
+
+        <div id="result-section">
+
+            {% if data %}
+
+            <div class="card">
+
+                <h2>{{ data.title }}</h2>
+
+                {% if data.image %}
+
+                <img src="{{ data.image }}">
+
+                {% endif %}
+
+                <p>{{ data.description }}</p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- Auto Scroll Script -->
+
+    <script>
+
+    window.onload = function () {
+
+        const result = document.getElementById("result-section");
+
+        if(result.innerHTML.trim() !== ""){
+
+            result.scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+    };
+
+</script>
+
+</body>
+
+</html>
