@@ -42,7 +42,7 @@
             Explore Bihar’s famous heritage places using AI-powered voice assistance.
         </p>
 
-        <form method="POST">
+        <form method="POST" onsubmit="clearResult()">
 
             {% csrf_token %}
 
@@ -97,6 +97,16 @@
         }
 
     };
+
+
+    function clearResult() {
+
+    const result = document.getElementById("result-section");
+
+    if(result){
+        result.innerHTML = "";
+    }
+}
 
 </script>
 

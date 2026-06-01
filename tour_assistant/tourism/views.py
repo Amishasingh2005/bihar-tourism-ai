@@ -77,6 +77,31 @@ def home(request):
 
                     print(place)
 
+                    check_prompt = f"""
+                            Check whether this place is a tourist place in Bihar.
+
+                            Place: {place}
+
+                            Reply only YES or NO.
+                            """
+
+                    check_response = model.generate_content(check_prompt)
+
+                    answer = check_response.text.strip().upper()
+
+                    if answer != "YES":
+
+                                text = "Place not found. This assistant only provides information about Bihar tourist places."
+
+                                data = {
+                                    'title': 'Place Not Found',
+                                    'description': text
+                                }
+
+                                speak_text(text)
+
+                                return render(request, 'home.html', {'data': data})
+
                 except sr.WaitTimeoutError:
 
                     text = "No voice detected. Please try again."
